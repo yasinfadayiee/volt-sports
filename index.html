@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VØLT — Engineered for Velocity</title>
+  <meta name="description" content="VØLT creates next-generation carbon-plated footwear, technical apparel, and biometric training hardware for elite performance." />
+
+  <!-- Google Fonts: Unbounded & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- =====================================================================
+       1. Preloader
+       ===================================================================== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__top">
+      <span>VØLT PERFORMANCE LAB</span>
+      <span>SERIES 04 / DROP 2026</span>
+    </div>
+    <div class="preloader__brand">V<span>Ø</span>LT</div>
+    <div class="preloader__bottom">
+      <div class="preloader__meta">
+        <span class="preloader__label">Calibrating Telemetry</span>
+        <span class="preloader__count" id="preloaderCount">0%</span>
+      </div>
+      <div class="preloader__track">
+        <div class="preloader__bar" id="preloaderBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. Custom Cursor
+       ===================================================================== -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-ring__label" id="cursorLabel">VIEW</span>
+  </div>
+
+  <!-- =====================================================================
+       3. Navigation
+       ===================================================================== -->
+  <header class="nav" id="mainNav">
+    <div class="nav__inner">
+      <a href="#top" class="logo" aria-label="VØLT Home">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <span>VØLT</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav__links">
+          <li><a href="#shop" class="nav__link">Shop</a></li>
+          <li><a href="#categories" class="nav__link" data-filter-jump="Run">Run</a></li>
+          <li><a href="#categories" class="nav__link" data-filter-jump="Train">Train</a></li>
+          <li><a href="#categories" class="nav__link" data-filter-jump="Court">Court</a></li>
+          <li><a href="#lab" class="nav__link">Lab</a></li>
+          <li><a href="#story" class="nav__link">Story</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="icon-btn" id="openSearchBtn" aria-label="Search gear">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="openCartBtn" aria-label="Open shopping bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <button class="icon-btn nav__burger" id="burgerBtn" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <ul class="mobile-menu__list">
+      <li><a href="#shop" class="mobile-menu__link">Shop Drop</a></li>
+      <li><a href="#categories" class="mobile-menu__link">Disciplines</a></li>
+      <li><a href="#lab" class="mobile-menu__link">VØLT Lab</a></li>
+      <li><a href="#stats" class="mobile-menu__link">Telemetry</a></li>
+      <li><a href="#story" class="mobile-menu__link">Our Story</a></li>
+      <li><a href="#club" class="mobile-menu__link">Join Club</a></li>
+    </ul>
+  </div>
+
+  <main id="top">
+
+    <!-- ===================================================================
+         4. Hero
+         =================================================================== -->
+    <section class="hero" id="hero">
+      <div class="hero__media">
+        <img src="assets/img/hero.jpg" alt="Elite sprinter mid-stride under dramatic neon lime rim lighting" class="hero__img" data-fallback="VØLT" />
+        <div class="hero__vignette"></div>
+      </div>
+
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+
+      <div class="hero__content">
+        <div class="hero__top-meta">
+          <span class="eyebrow">Engineered for Velocity</span>
+          <div class="drop-timer" aria-live="polite">
+            <span class="drop-timer__dot" aria-hidden="true"></span>
+            <span>New drop in</span>
+            <strong id="dropCountdown">02:14:33</strong>
+          </div>
+        </div>
+
+        <h1 class="hero__title" id="heroHeadline" aria-label="Move Beyond Limits">
+          <span class="hero__line" data-split="MOVE">MOVE</span>
+          <span class="hero__line hero__line--accent" data-split="BEYOND">BEYOND</span>
+          <span class="hero__line" data-split="LIMITS">LIMITS</span>
+        </h1>
+
+        <div class="hero__bottom">
+          <p class="hero__lead">
+            Aerospace carbon plates, biometric compression textiles, and precision training hardware crafted for athletes chasing fractions of a second.
+          </p>
+
+          <div class="hero__cta-group">
+            <a href="#shop" class="btn-primary magnetic" id="heroCta">
+              <span>Shop the Drop</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#lab" class="btn-ghost">Configure Footwear</a>
+            <div class="scroll-cue" aria-hidden="true">
+              <span class="scroll-cue__bar"></span>
+              <span>Scroll</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. Dual Infinite Marquee
+         =================================================================== -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-row" id="marqueeRow1">
+        <div class="marquee-track">
+          <span>FREE SHIPPING WORLDWIDE</span><span class="star">✦</span>
+          <span>30-DAY PRO TRIALS</span><span class="star">✦</span>
+          <span>CARBON-PLATED PROPULSION</span><span class="star">✦</span>
+          <span>SWISS LAB ENGINEERED</span><span class="star">✦</span>
+          <span>ZERO-GRAVITY KNIT</span><span class="star">✦</span>
+        </div>
+      </div>
+      <div class="marquee-row marquee-row--reverse" id="marqueeRow2">
+        <div class="marquee-track">
+          <span>VØLT APEX DROP 04</span><span class="star">✦</span>
+          <span>86% ENERGY RETURN</span><span class="star">✦</span>
+          <span>TESTED BY OLYMPIANS</span><span class="star">✦</span>
+          <span>70% RECYCLED FIBERS</span><span class="star">✦</span>
+          <span>GLOBAL EXPRESS DISPATCH</span><span class="star">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         6. Featured Products Grid
+         =================================================================== -->
+    <section class="products-section" id="shop">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Drop 04 Collection</span>
+            <h2 class="section-title">Featured Arsenal</h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter products by category">
+            <button class="filter-tab is-active" data-filter="All" role="tab" aria-selected="true">All</button>
+            <button class="filter-tab" data-filter="Run" role="tab" aria-selected="false">Run</button>
+            <button class="filter-tab" data-filter="Train" role="tab" aria-selected="false">Train</button>
+            <button class="filter-tab" data-filter="Court" role="tab" aria-selected="false">Court</button>
+            <button class="filter-tab" data-filter="Gear" role="tab" aria-selected="false">Gear</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- Populated dynamically by main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. Horizontal Scroll Categories
+         =================================================================== -->
+    <section class="hscroll-section" id="categories" aria-label="Athletic Disciplines">
+      <div class="hscroll-sticky">
+        <div class="hscroll-header reveal">
+          <div>
+            <span class="eyebrow">Built by Discipline</span>
+            <h2 class="section-title">Choose Your Arena</h2>
+          </div>
+          <p class="section-sub">Four specialized performance ecosystems calibrated to your terrain, cadence, and impact profile.</p>
+        </div>
+
+        <div class="hscroll-track-wrap">
+          <div class="hscroll-track" id="hscrollTrack">
+            <article class="cat-panel" data-cat-jump="Run">
+              <img src="assets/img/cat-run.jpg" alt="Marathon road runner in neon rim light" class="cat-panel__img" data-fallback="RUN" />
+              <div class="cat-panel__overlay"></div>
+              <span class="cat-panel__num">01</span>
+              <div class="cat-panel__bottom">
+                <div>
+                  <h3 class="cat-panel__title">Road &amp; Track</h3>
+                  <p class="cat-panel__desc">Sub-200g carbon racers &amp; wind-tunnel shells.</p>
+                </div>
+                <a href="#shop" class="cat-panel__arrow" data-filter-jump="Run" aria-label="Explore Run gear">↗</a>
+              </div>
+            </article>
+
+            <article class="cat-panel" data-cat-jump="Train">
+              <img src="assets/img/cat-train.jpg" alt="Strength athlete with barbell in dark gym" class="cat-panel__img" data-fallback="TRAIN" />
+              <div class="cat-panel__overlay"></div>
+              <span class="cat-panel__num">02</span>
+              <div class="cat-panel__bottom">
+                <div>
+                  <h3 class="cat-panel__title">Strength Lab</h3>
+                  <p class="cat-panel__desc">Smart resistance hardware &amp; compression armor.</p>
+                </div>
+                <a href="#shop" class="cat-panel__arrow" data-filter-jump="Train" aria-label="Explore Train gear">↗</a>
+              </div>
+            </article>
+
+            <article class="cat-panel" data-cat-jump="Court">
+              <img src="assets/img/cat-court.jpg" alt="Basketball athlete airborne in dark arena" class="cat-panel__img" data-fallback="COURT" />
+              <div class="cat-panel__overlay"></div>
+              <span class="cat-panel__num">03</span>
+              <div class="cat-panel__bottom">
+                <div>
+                  <h3 class="cat-panel__title">Hardwood Court</h3>
+                  <p class="cat-panel__desc">High-torque lateral lockdown &amp; match balls.</p>
+                </div>
+                <a href="#shop" class="cat-panel__arrow" data-filter-jump="Court" aria-label="Explore Court gear">↗</a>
+              </div>
+            </article>
+
+            <article class="cat-panel" data-cat-jump="Gear">
+              <img src="assets/img/cat-outdoor.jpg" alt="Trail athlete on dark volcanic ridge" class="cat-panel__img" data-fallback="TRAIL" />
+              <div class="cat-panel__overlay"></div>
+              <span class="cat-panel__num">04</span>
+              <div class="cat-panel__bottom">
+                <div>
+                  <h3 class="cat-panel__title">Alpine &amp; Gear</h3>
+                  <p class="cat-panel__desc">Titanium GPS telemetry &amp; weatherproof packs.</p>
+                </div>
+                <a href="#shop" class="cat-panel__arrow" data-filter-jump="Gear" aria-label="Explore Outdoor gear">↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         8. Shoe Configurator — VØLT LAB
+         =================================================================== -->
+    <section class="lab-section" id="lab">
+      <div class="container">
+        <div class="lab-grid">
+          <div class="lab-stage reveal" id="labStage">
+            <div class="lab-stage__grid" aria-hidden="true"></div>
+            <div class="lab-stage__glow" id="labGlow" aria-hidden="true"></div>
+            <span class="lab-stage__tag" id="labColorTag">VØLT LIME / OBSIDIAN</span>
+            <img src="assets/img/shoe-1.jpg" alt="VØLT Apex Carbon Pro running shoe configurator" class="lab-stage__img" id="labShoeImg" data-fallback="APEX" />
+          </div>
+
+          <div class="lab-panel reveal">
+            <div>
+              <span class="eyebrow">Interactive Configurator</span>
+              <h2 class="lab-panel__title">VØLT LAB — Apex Carbon Pro</h2>
+              <p class="lab-panel__desc">
+                Dial in your race-day colorway and US sizing. Built around a dual-density supercritical PEBA midsole and full-length spooned carbon plate.
+              </p>
+            </div>
+
+            <div>
+              <div class="lab-group-label">
+                <span>Colorway Spec</span>
+                <span id="labColorName">Volt Lime</span>
+              </div>
+              <div class="lab-swatches" id="labSwatches">
+                <button class="lab-swatch is-active" data-color="Volt Lime" data-filter="hue-rotate(0deg) saturate(1.1)" data-glow="rgba(212, 255, 0, 0.34)" data-ring="#D4FF00" style="background: #D4FF00" aria-label="Volt Lime colorway"></button>
+                <button class="lab-swatch" data-color="Hyper Crimson" data-filter="hue-rotate(-78deg) saturate(1.35)" data-glow="rgba(255, 61, 46, 0.34)" data-ring="#FF3D2E" style="background: #FF3D2E" aria-label="Hyper Crimson colorway"></button>
+                <button class="lab-swatch" data-color="Cyber Cyan" data-filter="hue-rotate(112deg) saturate(1.2)" data-glow="rgba(0, 240, 255, 0.34)" data-ring="#00F0FF" style="background: #00F0FF" aria-label="Cyber Cyan colorway"></button>
+                <button class="lab-swatch" data-color="Ultraviolet" data-filter="hue-rotate(196deg) saturate(1.25)" data-glow="rgba(168, 85, 247, 0.34)" data-ring="#A855F7" style="background: #A855F7" aria-label="Ultraviolet colorway"></button>
+              </div>
+            </div>
+
+            <div>
+              <div class="lab-group-label">
+                <span>Select Size (US)</span>
+                <span id="labSizeLabel">US 10</span>
+              </div>
+              <div class="lab-sizes" id="labSizes">
+                <button class="size-chip" data-size="US 8">8</button>
+                <button class="size-chip" data-size="US 9">9</button>
+                <button class="size-chip is-active" data-size="US 10">10</button>
+                <button class="size-chip" data-size="US 11">11</button>
+                <button class="size-chip" data-size="US 12">12</button>
+              </div>
+            </div>
+
+            <!-- Animated SVG Telemetry Rings -->
+            <div class="lab-specs" id="labSpecs">
+              <div class="spec-ring">
+                <div class="spec-ring__wrap">
+                  <svg class="spec-ring__svg" viewBox="0 0 60 60">
+                    <circle class="spec-ring__bg" cx="30" cy="30" r="26"></circle>
+                    <circle class="spec-ring__fg" cx="30" cy="30" r="26" data-pct="88"></circle>
+                  </svg>
+                  <span class="spec-ring__val">184g</span>
+                </div>
+                <span class="spec-ring__label">Featherweight</span>
+              </div>
+
+              <div class="spec-ring">
+                <div class="spec-ring__wrap">
+                  <svg class="spec-ring__svg" viewBox="0 0 60 60">
+                    <circle class="spec-ring__bg" cx="30" cy="30" r="26"></circle>
+                    <circle class="spec-ring__fg" cx="30" cy="30" r="26" data-pct="72"></circle>
+                  </svg>
+                  <span class="spec-ring__val">8mm</span>
+                </div>
+                <span class="spec-ring__label">Heel Drop</span>
+              </div>
+
+              <div class="spec-ring">
+                <div class="spec-ring__wrap">
+                  <svg class="spec-ring__svg" viewBox="0 0 60 60">
+                    <circle class="spec-ring__bg" cx="30" cy="30" r="26"></circle>
+                    <circle class="spec-ring__fg" cx="30" cy="30" r="26" data-pct="94"></circle>
+                  </svg>
+                  <span class="spec-ring__val">86%</span>
+                </div>
+                <span class="spec-ring__label">Energy Return</span>
+              </div>
+            </div>
+
+            <div class="lab-buy">
+              <div>
+                <span class="eyebrow">Custom Lab Build</span>
+                <div class="lab-price">$280</div>
+              </div>
+              <button class="btn-primary magnetic" id="labAddBtn">
+                <span>Add Custom Build</span>
+                <span>+</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         9. Performance Stats + SVG Telemetry Line
+         =================================================================== -->
+    <section class="stats-section" id="stats">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Verified Telemetry</span>
+            <h2 class="section-title">Proof in Numbers</h2>
+          </div>
+          <p class="section-sub">Measured across 14,000+ hours of wind-tunnel testing, marathon splits, and global athlete feedback.</p>
+        </div>
+
+        <svg class="stats-telemetry" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+          <path class="stats-telemetry__path" id="telemetryPath"
+            d="M 0 85 Q 110 85, 180 62 T 340 50 T 490 22 T 650 68 T 820 34 T 980 18 T 1200 12" />
+        </svg>
+
+        <div class="stats-grid">
+          <div class="stat-card reveal">
+            <div class="stat-card__num" data-count="2.4" data-decimals="1" data-suffix="M+">0</div>
+            <div class="stat-card__label">Active Athletes</div>
+            <div class="stat-card__sub">Training in VØLT gear weekly</div>
+          </div>
+
+          <div class="stat-card reveal">
+            <div class="stat-card__num" data-count="47" data-decimals="0" data-suffix="">0</div>
+            <div class="stat-card__label">Countries Shipped</div>
+            <div class="stat-card__sub">48-hour climate-neutral dispatch</div>
+          </div>
+
+          <div class="stat-card reveal">
+            <div class="stat-card__num" data-count="98" data-decimals="0" data-suffix="%">0</div>
+            <div class="stat-card__label">Keep Rate</div>
+            <div class="stat-card__sub">After our 30-day wear test trial</div>
+          </div>
+
+          <div class="stat-card reveal">
+            <div class="stat-card__num" data-count="12" data-decimals="0" data-suffix="">0</div>
+            <div class="stat-card__label">World Records</div>
+            <div class="stat-card__sub">Set in Apex carbon prototypes</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         10. Bento-Grid Story Section
+         =================================================================== -->
+    <section class="bento-section" id="story">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Material Science</span>
+            <h2 class="section-title">Inside the Lab</h2>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-tile bento-tile--tech reveal">
+            <span class="eyebrow">01 / Propulsion Matrix</span>
+            <div>
+              <h3 class="bento-tile__title">Dual-Axis Carbon Geometry</h3>
+              <p class="bento-tile__text">
+                Our split-forked carbon plate flexes independently across medial and lateral metatarsals, stabilizing high-speed cornering without sacrificing snap at toe-off.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-tile bento-tile--eco reveal">
+            <span class="eyebrow">02 / Circular Craft</span>
+            <div class="bento-tile__big">70%</div>
+            <div>
+              <h3 class="bento-tile__title">Recycled Bio-Polymers</h3>
+              <p class="bento-tile__text">
+                Every upper weave is spun from ocean-recovered polyamide and castor-bean bio-nylon, reducing cradle-to-gate emissions by 44%.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-tile bento-tile--quote reveal">
+            <span class="eyebrow">03 / Pro Validation</span>
+            <blockquote class="bento-quote">
+              “At kilometer 35, when every other shoe goes flat, the Apex Pro still feels like a spring-loaded catapult.”
+            </blockquote>
+            <span class="cart-item__meta">MARCUS VANCE — 2:04:19 MARATHONER</span>
+          </article>
+
+          <article class="bento-tile bento-tile--motion reveal">
+            <span class="eyebrow">04 / Thermal Micro-Climate</span>
+            <div>
+              <h3 class="bento-tile__title">Adaptive Airflow Architecture</h3>
+              <p class="bento-tile__text">
+                Laser-perforated ripstop zones open microscopically under sweat heat, shedding moisture 3.2× faster than conventional woven shells.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         11. Testimonials Carousel
+         =================================================================== -->
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Verified Athletes</span>
+            <h2 class="section-title">Field Reports</h2>
+          </div>
+          <div class="reviews-controls">
+            <button class="icon-btn" id="revPrev" aria-label="Previous review">←</button>
+            <button class="icon-btn" id="revNext" aria-label="Next review">→</button>
+          </div>
+        </div>
+
+        <div class="reviews-viewport" id="reviewsViewport">
+          <div class="reviews-track" id="reviewsTrack">
+            <article class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-text">“Shaved 4 minutes off my Berlin marathon PB. Zero calf fatigue in the final 10K and insane grip on wet cobblestones.”</p>
+              <div class="review-author">
+                <div><strong>Elena Rostova</strong><span>Marathoner · Berlin</span></div>
+                <span class="eyebrow">Verified</span>
+              </div>
+            </article>
+
+            <article class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-text">“The Aero-Shell Jacket is wizardry. Featherweight in my pocket until an alpine storm hits, then completely bone-dry inside.”</p>
+              <div class="review-author">
+                <div><strong>Devon Kaito</strong><span>Ultra Trail · Tokyo</span></div>
+                <span class="eyebrow">Verified</span>
+              </div>
+            </article>
+
+            <article class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-text">“Court Pulse Highs lock my heel in better than any custom orthotic sneaker I have worn in ten pro seasons.”</p>
+              <div class="review-author">
+                <div><strong>Jalen Brooks</strong><span>Point Guard · Chicago</span></div>
+                <span class="eyebrow">Verified</span>
+              </div>
+            </article>
+
+            <article class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-text">“SmartBell velocity tracking completely replaced my garage gym clutter. Precision anodized finish feels like aerospace gear.”</p>
+              <div class="review-author">
+                <div><strong>Soren Lindqvist</strong><span>Strength Coach · Stockholm</span></div>
+                <span class="eyebrow">Verified</span>
+              </div>
+            </article>
+
+            <article class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-text">“Ten days of battery with dual-band GPS locked on in dense canyon switchbacks. The VØLT Watch 01 never drops a beat.”</p>
+              <div class="review-author">
+                <div><strong>Maya Alvarez</strong><span>Triathlete · Boulder</span></div>
+                <span class="eyebrow">Verified</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         12. Newsletter — JOIN THE CLUB
+         =================================================================== -->
+    <section class="club-section" id="club">
+      <div class="container">
+        <div class="club-box reveal">
+          <div>
+            <span class="eyebrow">Private Access</span>
+            <h2 class="club-box__title">Join the Club</h2>
+            <p class="section-sub" style="margin-top: 0.85rem;">
+              Unlock 24-hour early access to numbered carbon prototypes, athlete camp invites, and member-only drops.
+            </p>
+          </div>
+
+          <form class="club-form" id="clubForm" novalidate>
+            <div class="club-input-row">
+              <label for="clubEmail" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Email address</label>
+              <input type="email" id="clubEmail" placeholder="athlete@domain.com" autocomplete="email" required />
+              <button type="submit" class="btn-primary magnetic">Join Now</button>
+            </div>
+            <div class="club-msg" id="clubMsg" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       13. Footer
+       ===================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="logo">
+            <span class="logo__mark" aria-hidden="true"></span>
+            <span>VØLT</span>
+          </a>
+          <p class="section-sub" style="margin-top: 1rem;">
+            Engineered in Zurich &amp; Portland for athletes who treat every millisecond as non-negotiable.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#shop" data-filter-jump="Run">Carbon Footwear</a></li>
+            <li><a href="#shop" data-filter-jump="Train">Training Apparel</a></li>
+            <li><a href="#shop" data-filter-jump="Court">Court Series</a></li>
+            <li><a href="#shop" data-filter-jump="Gear">Smart Hardware</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#lab">VØLT Lab</a></li>
+            <li><a href="#stats">Performance Telemetry</a></li>
+            <li><a href="#story">Sustainability Report</a></li>
+            <li><a href="#club">Athlete Club</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Socials</h4>
+          <ul>
+            <li><a href="#top">Instagram</a></li>
+            <li><a href="#top">Strava Club</a></li>
+            <li><a href="#top">YouTube Lab</a></li>
+            <li><a href="#top">X / Twitter</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">VØLT</div>
+
+      <div class="footer-bottom">
+        <span>© 2026 VØLT Athletics Inc. All rights reserved.</span>
+        <div class="pay-badges" aria-label="Accepted payment methods">
+          <span class="pay-badge">VISA</span>
+          <span class="pay-badge">MASTERCARD</span>
+          <span class="pay-badge">AMEX</span>
+          <span class="pay-badge">APPLE PAY</span>
+          <span class="pay-badge">KLARNA</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       Drawers, Modals & Toasts
+       ===================================================================== -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag" aria-hidden="true">
+    <div class="cart-drawer__head">
+      <h3>Your Bag (<span id="cartCountHead">0</span>)</h3>
+      <button class="icon-btn" id="closeCartBtn" aria-label="Close bag">✕</button>
+    </div>
+
+    <div class="cart-drawer__items" id="cartItems">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="cart-drawer__foot">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0</strong>
+      </div>
+      <button class="btn-primary" id="checkoutBtn" style="width: 100%; justify-content: center;">
+        Express Checkout →
+      </button>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle" aria-hidden="true">
+    <div class="modal__card">
+      <button class="icon-btn modal__close" id="closeQvBtn" aria-label="Close quick view">✕</button>
+      <div class="qv-grid" id="qvContent">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search products" aria-hidden="true">
+    <div class="modal__card search-card">
+      <button class="icon-btn modal__close" id="closeSearchBtn" aria-label="Close search">✕</button>
+      <div>
+        <span class="eyebrow">Instant Index</span>
+        <h3 class="qv-title" style="margin-top: 0.35rem;">Find Your Gear</h3>
+      </div>
+      <input type="search" class="search-input" id="searchInput" placeholder="Search carbon shoe, jacket, dumbbell, watch..." autocomplete="off" />
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+</body>
+</html>
